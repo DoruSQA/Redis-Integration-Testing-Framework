@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Redis Integration Testing Suite" verbose="2">
+
+    <listeners>
+        <listener class-name="com.dorusqa.utils.Report"/>
+    </listeners>
+    
+    <test name="Cache Integration Tests">
+
+        <classes>
+            <class name="com.dorusqa.tests.CacheMissTests"/>
+            <class name="com.dorusqa.tests.CacheHitTests"/>
+            <class name="com.dorusqa.tests.CacheInvalidationTests"/>
+            <class name="com.dorusqa.tests.CacheExpirationTests"/>
+        </classes>
+
+    </test>
+
+</suite>
