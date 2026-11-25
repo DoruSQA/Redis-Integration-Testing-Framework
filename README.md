@@ -1,17 +1,22 @@
-<a id="top"></a>
-# 🛒 Project 1 – eCommerce-App UI Testing Automation Framework
+ <a id="top"></a>
+# 🔴 Redis Integration Testing Framework
 
 ![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)
-![Selenium](https://img.shields.io/badge/Selenium-WebDriver-green?logo=selenium)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-green?logo=springboot)
+![Redis](https://img.shields.io/badge/Redis-7-red?logo=redis)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue?logo=postgresql)
 ![TestNG](https://img.shields.io/badge/TestNG-testing-red)
-![Maven](https://img.shields.io/badge/Maven-build-blue?logo=apachemaven)
-![CI](https://github.com/DoruSQA/Project-2-Banking-Web-UI-Automation-Framework/actions/workflows/manual-module-testing.yml/badge.svg)
+![REST Assured](https://img.shields.io/badge/REST%20Assured-API%20Testing-green)
+![Testcontainers](https://img.shields.io/badge/Testcontainers-integration%20testing-blue?logo=docker)
+![Maven](https://img.shields.io/badge/Maven-multi--module-blue?logo=apachemaven)
 
-> **Note 1:** Some reusable framework components are maintained and included as a local JAR dependency.
+> **Note 1:** This project is organized as a Maven multi-module project, with a Spring Boot backend serving as the Application Under Test (AUT) and a dedicated integration testing module.
 
-> **Note 2:** This project is part of my personal QA Automation portfolio.
+> **Note 2:** Some reusable framework components are maintained and included as a local JAR dependency.
 
-## Table of Contents  
+> **Note 3:** This project is part of my personal QA Automation portfolio.
+
+## Table of Contents 
 
 - [Overview](#overview)
 - [Tech Stack](#tech-stack)
@@ -23,117 +28,213 @@
 
 ---
 
-## 📖 Overview 
+## 📖 Overview
 
-This automation framework is built using Java, Selenium WebDriver, TestNG, Maven, Gson, Logback and Extent Reports.
-The framework automates the following **modules:**
-- Authentication
-- Product Catalog
-- Shopping Cart
-- Checkout workflows
+The **Redis Integration Testing Framework** is built using Java, Spring Boot, TestNG, REST Assured, Maven, Testcontainers, and Extent Reports.
 
-Both **positive** and **negative scenarios** are automated, covering functional behavior, input constraints, and boundary conditions.
+The project is designed to automate integration tests for Redis caching functionality in a Spring Boot eCommerce backend application.
 
-Application under test: [SauceDemo](https://www.saucedemo.com/) 
+The backend acts as the **Application Under Test (AUT)** and uses PostgreSQL for persistent data storage and Redis as its caching layer.
+
+The framework verifies the interaction between the REST API, PostgreSQL database, and Redis cache, focusing on cache behavior, data consistency, and cache expiration.
+
+The following scenarios are covered:
+
+- Cache Miss
+- Cache Hit
+- Cache Invalidation
+- Cache Expiration
+
+**Application Under Test:** Spring Boot eCommerce Backend
 
 ---
 
-<a id="tech-stack"></a> 
-## 🛠️ Tech Stack 
- 
-| Technology | Purpose | 
-|------------|---------| 
-| Java | Programming language | 
-| Selenium | Web UI automation | 
-| TestNG | Test execution and assertions | 
-| Gson | JSON test data serialization and deserialization | 
-| Extent Reports | Test reporting | 
-| Logback | Test logging and tracking | 
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Java 17 | Programming language |
+| Spring Boot | Backend application and REST API |
+| Spring Data JPA / Hibernate | Database access and ORM |
+| PostgreSQL | Persistent data storage |
+| Redis | Application caching |
+| TestNG | Test execution, test organization, and assertions |
+| REST Assured | REST API testing |
+| Testcontainers | Managing isolated PostgreSQL and Redis containers |
 | Maven | Dependency and build management |
-| GitHub Actions | Continuous Integration (CI) |
+| Maven Multi-Module | Project organization and module management |
+| Extent Reports | Test execution reporting |
+| Docker | Container runtime |
+| Jackson | JSON serialization and deserialization |
 
 ---
 
 ## ✨ Framework Features
 
-- **Cross-Browser testing:** Support for Chrome, Firefox and Edge browsers.
-- **Cross-Suite execution:** Run tests by TestNG groups: smoke, regression, etc.
-- **Multi-Environment Support:** Multiple environments (qa, staging) with easy switching.
-- **Sequential and parallel execution:** Run tests sequentially or in parallel.
-- **Element Waits:** Custom wait mechanisms for reliable interaction with web elements.
-- **Test Reporting:** Detailed reports using Extent Reports.
-- **Execution Logging:** Structured execution logs using Logback.
-- Test execution control through **Maven parameters**
-- **GitHub Actions CI:** Two workflows for automated test execution (one manually triggered and one triggered on Pull Requests).
+- **Cache Miss Testing:** Verify that products are retrieved from PostgreSQL and stored in Redis when they are not already cached.
+- **Cache Hit Testing:** Verify that subsequent product retrievals use cached data without executing additional SQL queries.
+- **Cache Invalidation:** Verify that cached entries are evicted after product updates and deletions.
+- **Cache Expiration:** Verify that cached products have a valid TTL and that the configured expiration time is respected.
+- **Database Integration:** Validate the interaction between the Redis cache and PostgreSQL database.
+- **SQL Query Verification:** Use Hibernate Statistics to monitor SQL statement execution and verify cache hit behavior.
+- **Isolated Test Infrastructure:** Use Testcontainers to provision dedicated PostgreSQL and Redis containers for integration testing.
+- **Dynamic Backend Port:** Start the Spring Boot application on a dynamically allocated port during test execution.
+- **Test Data Management:** Generate reusable test data through TestNG DataProviders.
+- **Service Object Model:** Encapsulate REST API requests in reusable service classes.
+- **Test Execution Control:** Execute all tests or select specific test groups through Maven parameters.
+- **Test Reporting:** Generate detailed execution reports using Extent Reports.
+- **Maven Multi-Module Architecture:** Separate the backend application from the integration testing framework.
 
 ---
 
-<a id="framework-architecture"></a>
 ## 🏗️ Framework Architecture
 
-The framework is organized into dedicated layers, each with a clear responsibility to improve
-maintainability, reusability, and separation of concerns.
+The project follows a **Maven multi-module project** structure, separating the Application Under Test from the integration testing framework.
 
+### Project Structure
+
+```text
+Redis-Integration-Testing-Framework/
+│
+├── ecommerce-backend/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/dorusqa/ecommerce/
+│   ├── Dockerfile
+│   └── pom.xml
+│
+├── integration-framework/
+│   ├── lib/
+│   │   └── DoruSQA-Test-utilities-0.0.1-SNAPSHOT.jar
+│   ├── src/
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── com/dorusqa/
+│   │       │       ├── base/
+│   │       │       ├── containers/
+│   │       │       ├── service/
+│   │       │       ├── testdata/
+│   │       │       └── tests/
+│   │       └── resources/
+│   │           └── testng.xml
+│   └── pom.xml
+│
+├── docker-compose.yml
+└── pom.xml
+```
+
+### Maven Modules
+
+| Module | Purpose |
+|--------|---------|
+| `ecommerce-backend` | Spring Boot application used as the Application Under Test (AUT) |
+| `integration-framework` | Contains the integration testing framework, test cases, test infrastructure, and reporting configuration |
+
+### Integration Framework Components
+
+The integration framework is organized into dedicated components, each with a specific responsibility.
 
 | Component | Purpose |
-|-------------------|---------|
-| Base | Provides common setup and reusable functionality for all tests |
-| Page | Encapsulates page-specific elements and user interactions |
-| Test Data | Generates and provides reusable test data objects |
-| Expected | Centralizes expected values used during test execution |
-| Tests | Contains test cases organized by application feature |
-| Utils | Provides shared utilities for reporting, data reading, and custom element waits |
+|-----------|---------|
+| Base | Provides common test setup and teardown through TestNG suite lifecycle hooks |
+| Containers | Manages PostgreSQL and Redis Testcontainers, as well as the Spring Boot application lifecycle |
+| Service | Encapsulates REST API requests using the Service Object Model |
+| Test Data | Provides reusable test data and TestNG DataProviders |
+| Tests | Contains test cases organized by cache functionality |
+| TestNG Suite | Defines the test classes included in the integration testing suite |
 
----
+### Test Infrastructure
 
-## Test Execution
+Testcontainers manages the lifecycle of isolated PostgreSQL and Redis containers during test execution.
 
-### Run All Tests (Default - Smoke Suite)
+The Spring Boot backend is started programmatically within the test process and configured dynamically to connect to the containerized services.
 
-```bash
-# All Tests (24 tests)
-mvn clean test
-```
+The overall execution flow is:
 
-### Run Specific Test Suite 
-
-```bash
-# Smoke Tests (4 tests)
-mvn clean test -DtestSuite=Smoke
-
-# Test Module: Checkout (9 tests) 
-mvn clean test -DtestSuite="Checkout"
-```
-### Run Tests with different environments
-
-```bash
-# Select qa environment
-mvn clean test -Denv=qa
-
-# Select stage environment
-mvn clean test -Denv=stage 
-```
-
-### Run Tests with Browser Selection
-
-```bash
-# Chrome browser (default)
-mvn clean test -DbrowserName=chrome
-
-# Firefox browser
-mvn clean test -DbrowserName=firefox
-
-# Edge browser
-mvn clean test -DbrowserName=edge
+```text
+TestNG Test Suite
+       |
+       v
+Test Infrastructure
+       |
+       +----------------------+
+       |                      |
+       v                      v
+PostgreSQL Container     Redis Container
+       |                      |
+       +----------+-----------+
+                  |
+                  v
+         Spring Boot Backend
+          (Application Under Test)
+                  |
+                  v
+          REST API Requests
+                  |
+                  v
+         Integration Test Cases
+                  |
+          +-------+-------+
+          |               |
+          v               v
+      PostgreSQL        Redis
+       Database         Cache
 ```
 
 ---
 
-## Reports and Logging
+## 🧪 Test Execution
+
+The integration testing framework uses Maven Surefire and TestNG to execute the test suite.
+
+All commands should be executed from the root directory of the project.
+
+### Run All Tests
+
+```bash
+# Execute the complete integration testing suite
+mvn clean test -pl integration-framework -am
+```
+
+### Run Specific Test Groups
+
+Tests are organized into TestNG groups, allowing selective execution of individual cache testing scenarios.
+
+```bash
+# Cache Miss Tests
+mvn clean test -pl integration-framework -am -Dgroups=Cache-Miss
+
+# Cache Hit Tests
+mvn clean test -pl integration-framework -am -Dgroups=Cache-Hit
+
+# Cache Invalidation Tests
+mvn clean test -pl integration-framework -am -Dgroups=Cache-Invalidation
+
+# Cache Expiration Tests
+mvn clean test -pl integration-framework -am -Dgroups=Cache-Expiration
+```
+
+### Test Execution Lifecycle
+
+During test execution:
+
+1. TestNG triggers the suite setup.
+2. Testcontainers starts PostgreSQL and Redis containers.
+3. The Spring Boot backend starts and connects to the containerized services.
+4. Integration tests execute REST API requests and validate database and cache behavior.
+5. Extent Reports collects and generates test execution results.
+6. TestNG triggers the suite teardown, closing the application context and stopping the containers.
+
+---
+
+## 📊 Reports and Logging
 
 ### Reports
 
-Test execution reports are generated using Extent Reports and located in the `reports/` directory.
+Test execution reports are generated using **Extent Reports**, providing an overview of test results, including passed, failed, and skipped test cases.
+
+Reports are generated during test execution and can be accessed from the configured report output directory.
 
 <details>
 <summary>📊 <strong>Report Preview</strong></summary>
@@ -144,25 +245,22 @@ Test execution reports are generated using Extent Reports and located in the `re
 
 </details>
 
-### Logs
+### Application Logs
 
-Execution logs are generated using Logback and SLF4J and located in the `logs/` directory.
+The Spring Boot backend generates runtime application logs during startup and execution.
 
-<details>
-<summary>📝 <strong>Logs Preview</strong></summary>
-
-<br>
-
-![Logs Preview](docs/loggs-preview.jpg)
-
-</details>
+These logs provide visibility into application initialization, database connectivity, Redis integration, and runtime events.
 
 ---
 
-## Conclusion
+## 🎯 Conclusion
 
-The main focus of this project was to demonstrate a solid understanding of core UI Automation concepts and their
-practical application within a structured, generic, and configurable framework.
+The main focus of this project was to demonstrate a practical understanding of **Redis integration testing** and the interaction between an application, its database, and its caching layer.
+
+The project demonstrates how to build a structured integration testing solution using a Maven multi-module project, TestNG, REST Assured, and Testcontainers.
+
+It also focuses on validating cache behavior through API requests, Redis key verification, TTL checks, and Hibernate SQL query statistics.
 
 **Author:** [DoruSQA](https://github.com/DoruSQA) | [LinkedIn](https://www.linkedin.com/in/sava-doru/)
+
 <p align="right"><a href="#top">Back to Top</a></p>
