@@ -94,31 +94,31 @@ The project follows a **Maven multi-module project** structure, separating the A
 ```text
 Redis-Integration-Testing-Framework/
 │
-├── ecommerce-backend/
-│   ├── src/main/java/com/dorusqa/ecommerce/
-│   ├── Dockerfile
-│   └── pom.xml
+├── ecommerce-backend/                         # Spring Boot Application Under Test (AUT)
+│   ├── src/main/java/com/dorusqa/ecommerce/   # Backend source code
+│   ├── Dockerfile                             # Backend Docker image configuration
+│   └── pom.xml                                # Backend Maven configuration
 │
-├── integration-framework/
-│   ├── lib/
+├── integration-framework/                     # Redis integration testing module
+│   ├── lib/                                   # Reusable framework dependencies
 │   │   └── DoruSQA-Test-utilities-0.0.1-SNAPSHOT.jar
 │   ├── src/test/
 │   │   ├── java/com/dorusqa/
-│   │   │   ├── base/
-│   │   │   ├── containers/
-│   │   │   ├── service/
-│   │   │   ├── testdata/
-│   │   │   └── tests/
+│   │   │   ├── base/                          # Base test and service classes
+│   │   │   ├── containers/                    # Testcontainers and test infrastructure
+│   │   │   ├── service/                       # REST API service layer
+│   │   │   ├── testdata/                      # Test data and DataProviders
+│   │   │   └── tests/                         # Redis integration test cases
 │   │   └── resources/
-│   │       └── testng.xml
-│   └── pom.xml
+│   │       └── testng.xml                     # TestNG suite configuration
+│   └── pom.xml                                # Testing module Maven configuration
 │
-├── .github/workflows/
-├── docs/
-├── .gitignore
-├── docker-compose.yml
-├── pom.xml
-└── README.md
+├── .github/workflows/                         # GitHub Actions workflows
+├── docs/                                      # Project documentation and report previews
+├── .gitignore                                 # Git ignored files configuration
+├── docker-compose.yml                         # Local development container configuration
+├── pom.xml                                    # Root Maven multi-module configuration
+└── README.md                                  # Project documentation
 ```
 
 </details>
