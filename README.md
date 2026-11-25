@@ -37,7 +37,7 @@ The project is designed to automate integration tests for Redis caching function
 
 The backend acts as the **Application Under Test (AUT)** and uses PostgreSQL for persistent data storage and Redis as its caching layer.
 
-The framework verifies the interaction between the REST API, PostgreSQL database, and Redis cache, focusing on cache behavior, data consistency, and cache expiration.
+The framework verifies the interaction between the **REST API, PostgreSQL database, and Redis cache,** focusing on cache behavior, data consistency, and cache expiration.
 
 The following scenarios are covered:
 
