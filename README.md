@@ -9,6 +9,7 @@
 ![REST Assured](https://img.shields.io/badge/REST%20Assured-API%20Testing-green)
 ![Testcontainers](https://img.shields.io/badge/Testcontainers-integration%20testing-blue?logo=docker)
 ![Maven](https://img.shields.io/badge/Maven-multi--module-blue?logo=apachemaven)
+![CI](https://github.com/DoruSQA/Redis-Integration-Testing-Framework/actions/workflows/manual-redis-integration-tests.yml/badge.svg)
 
 > **Note 1:** This project is organized as a Maven multi-module project, with a Spring Boot backend serving as the Application Under Test (AUT) and a dedicated integration testing module.
 
@@ -77,7 +78,7 @@ The following scenarios are covered:
 - **Service Object Model:** Encapsulate REST API requests in reusable service classes.
 - **Test Reporting:** Detailed reports using Extent Reports.
 - Test execution control through **Maven parameters**
-- **GitHub Actions CI:** Two workflows for automated test execution (one manually triggered and one triggered on Pull Requests).
+- **GitHub Actions CI:** One workflow for automated test execution (manually triggered).
 
 ---
 
