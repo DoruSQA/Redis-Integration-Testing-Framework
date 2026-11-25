@@ -91,37 +91,36 @@ The project follows a **Maven multi-module project** structure, separating the A
 <details>
 <summary>📁 <strong>View Project Structure</strong></summary>
 
-<br>
 ```text
 Redis-Integration-Testing-Framework/
 │
 ├── ecommerce-backend/
-│   ├── src/
-│   │   └── main/
-│   │       └── java/
-│   │           └── com/dorusqa/ecommerce/
+│   ├── src/main/java/com/dorusqa/ecommerce/
 │   ├── Dockerfile
 │   └── pom.xml
 │
 ├── integration-framework/
 │   ├── lib/
 │   │   └── DoruSQA-Test-utilities-0.0.1-SNAPSHOT.jar
-│   ├── src/
-│   │   └── test/
-│   │       ├── java/
-│   │       │   └── com/dorusqa/
-│   │       │       ├── base/
-│   │       │       ├── containers/
-│   │       │       ├── service/
-│   │       │       ├── testdata/
-│   │       │       └── tests/
-│   │       └── resources/
-│   │           └── testng.xml
+│   ├── src/test/
+│   │   ├── java/com/dorusqa/
+│   │   │   ├── base/
+│   │   │   ├── containers/
+│   │   │   ├── service/
+│   │   │   ├── testdata/
+│   │   │   └── tests/
+│   │   └── resources/
+│   │       └── testng.xml
 │   └── pom.xml
 │
+├── .github/workflows/
+├── docs/
+├── .gitignore
 ├── docker-compose.yml
-└── pom.xml
+├── pom.xml
+└── README.md
 ```
+
 </details>
 
 ### Maven Modules
