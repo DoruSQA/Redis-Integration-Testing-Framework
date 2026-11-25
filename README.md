@@ -160,9 +160,9 @@ The integration framework is organized into dedicated components, each with a sp
 
 ### Test Infrastructure
 
-**Testcontainers** manages the lifecycle of isolated PostgreSQL and Redis containers during test execution.
+**Testcontainers** manages the lifecycle of isolated **PostgreSQL and Redis** containers during test execution.
 
-The Spring Boot backend is started programmatically within the test process and configured dynamically to connect to the containerized services.
+**The Spring Boot backend** is started programmatically within the test process and configured dynamically to connect to the containerized services.
 
 The overall execution flow is:
 
