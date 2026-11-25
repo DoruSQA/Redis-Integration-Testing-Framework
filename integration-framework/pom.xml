@@ -19,7 +19,7 @@
         <threads>1</threads>
     </properties>
 
-    <dependencyManagement>
+    <dependencyManagement> 
         <dependencies>
             <!-- Jackson version alignment -->
             <dependency>
