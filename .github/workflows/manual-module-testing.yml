@@ -1,20 +1,21 @@
-name: Module Tests
+name: Redis Integration Tests
 
 on:
   workflow_dispatch:
     inputs:
-      testSuite:
-        description: 'Select the test module to execute'
+      testGroup:
+        description: 'Select the test group to execute'
         required: true
         type: choice
         options:
-          - Authentication
-          - Shopping Cart
-          - Checkout
-          - Product Catalog
+          - All Tests
+          - Cache-Miss
+          - Cache-Hit
+          - Cache-Invalidation
+          - Cache-Expiration
 
 jobs:
-  module-tests:
+  integration-tests:
     runs-on: ubuntu-latest
 
     steps:
@@ -28,14 +29,20 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Run ${{ inputs.testSuite }} Tests
-        run: mvn clean test -DtestSuite="${{ inputs.testSuite }}" -Dexecution="GitHub Actions"
+      - name: Run All Integration Tests
+        if: inputs.testGroup == 'All Tests'
+        run: mvn clean test -pl integration-framework -am
+
+      - name: Run ${{ inputs.testGroup }} Tests
+        if: inputs.testGroup != 'All Tests'
+        env:
+          TEST_GROUP: ${{ inputs.testGroup }}
+        run: mvn clean test -pl integration-framework -am -Dgroups="$TEST_GROUP"
 
       - name: Upload Extent Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: extent-report-${{ inputs.testSuite }}
-          path: reports/
+          name: extent-report-${{ inputs.testGroup }}
+          path: integration-framework/reports/
           if-no-files-found: warn
-

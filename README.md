@@ -241,9 +241,7 @@ During test execution:
 
 ### Reports
 
-Test execution reports are generated using **Extent Reports**, providing an overview of test results, including passed, failed, and skipped test cases.
-
-Reports are generated during test execution and can be accessed from the configured report output directory.
+Test execution reports are generated using Extent Reports and located in the `reports/` directory.
 
 <details>
 <summary>📊 <strong>Report Preview</strong></summary>
@@ -253,6 +251,7 @@ Reports are generated during test execution and can be accessed from the configu
 ![Extent Report](docs/report-preview.jpg)
 
 </details>
+
 
 ### Application Logs
 
@@ -266,9 +265,7 @@ These logs provide visibility into application initialization, database connecti
 
 The main focus of this project was to demonstrate a practical understanding of **Redis integration testing** and the interaction between an application, its database, and its caching layer.
 
-The project demonstrates how to build a structured integration testing solution using a Maven multi-module project, TestNG, REST Assured, and Testcontainers.
-
-It also focuses on validating cache behavior through API requests, Redis key verification, TTL checks, and Hibernate SQL query statistics.
+It also focuses on validating cache behavior through API requests, Redis key verification, TTL checks, and testing Cache invalidation strategies.
 
 **Author:** [DoruSQA](https://github.com/DoruSQA) | [LinkedIn](https://www.linkedin.com/in/sava-doru/)
 
