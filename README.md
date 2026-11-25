@@ -71,19 +71,13 @@ The following scenarios are covered:
 
 ## ✨ Framework Features
 
-- **Cache Miss Testing:** Verify that products are retrieved from PostgreSQL and stored in Redis when they are not already cached.
-- **Cache Hit Testing:** Verify that subsequent product retrievals use cached data without executing additional SQL queries.
-- **Cache Invalidation:** Verify that cached entries are evicted after product updates and deletions.
-- **Cache Expiration:** Verify that cached products have a valid TTL and that the configured expiration time is respected.
-- **Database Integration:** Validate the interaction between the Redis cache and PostgreSQL database.
-- **SQL Query Verification:** Use Hibernate Statistics to monitor SQL statement execution and verify cache hit behavior.
+- **Maven Multi-Module Architecture:** Separate the backend application from the integration testing framework.
 - **Isolated Test Infrastructure:** Use Testcontainers to provision dedicated PostgreSQL and Redis containers for integration testing.
-- **Dynamic Backend Port:** Start the Spring Boot application on a dynamically allocated port during test execution.
 - **Test Data Management:** Generate reusable test data through TestNG DataProviders.
 - **Service Object Model:** Encapsulate REST API requests in reusable service classes.
-- **Test Execution Control:** Execute all tests or select specific test groups through Maven parameters.
-- **Test Reporting:** Generate detailed execution reports using Extent Reports.
-- **Maven Multi-Module Architecture:** Separate the backend application from the integration testing framework.
+- **Test Reporting:** Detailed reports using Extent Reports.
+- Test execution control through **Maven parameters**
+- **GitHub Actions CI:** Two workflows for automated test execution (one manually triggered and one triggered on Pull Requests).
 
 ---
 
@@ -130,6 +124,21 @@ Redis-Integration-Testing-Framework/
 |--------|---------|
 | `ecommerce-backend` | Spring Boot application used as the Application Under Test (AUT) |
 | `integration-framework` | Contains the integration testing framework, test cases, test infrastructure, and reporting configuration |
+
+<details>
+<summary>🔗 <strong>Available REST API Endpoints (ecommerce-backend)</strong></summary>
+
+<br>
+
+| HTTP Method | Endpoint | Description |
+|-------------|----------|-------------|
+| POST | `/api/products` | Create a new product |
+| GET | `/api/products` | Retrieve all products |
+| GET | `/api/products/{id}` | Retrieve a product by ID |
+| PUT | `/api/products/{id}` | Update an existing product |
+| DELETE | `/api/products/{id}` | Delete a product by ID |
+
+</details>
 
 ### Integration Framework Components
 
