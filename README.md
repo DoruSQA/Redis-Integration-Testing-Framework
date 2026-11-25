@@ -253,12 +253,18 @@ Test execution reports are generated using Extent Reports and located in the `re
 
 </details>
 
+### Logs
 
-### Application Logs
+Execution logs are generated using Logback and SLF4J and located in the `logs/` directory.
 
-The Spring Boot backend generates runtime application logs during startup and execution.
+<details>
+<summary>📝 <strong>Logs Preview</strong></summary>
 
-These logs provide visibility into application initialization, database connectivity, Redis integration, and runtime events.
+<br>
+
+![Logs Preview](docs/loggs-preview.jpg)
+
+</details>
 
 ---
 
@@ -266,7 +272,7 @@ These logs provide visibility into application initialization, database connecti
 
 The main focus of this project was to demonstrate a practical understanding of **Redis integration testing** and the interaction between an application, its database, and its caching layer.
 
-It also focuses on validating cache behavior through API requests, Redis key verification, TTL checks, and testing Cache invalidation strategies.
+The framework validates cache behavior through REST API requests, Redis key verification, TTL validation, cache hit/miss scenarios, and cache invalidation after data modifications.
 
 **Author:** [DoruSQA](https://github.com/DoruSQA) | [LinkedIn](https://www.linkedin.com/in/sava-doru/)
 
