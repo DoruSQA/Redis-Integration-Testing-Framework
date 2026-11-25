@@ -88,6 +88,10 @@ The project follows a **Maven multi-module project** structure, separating the A
 
 ### Project Structure
 
+<details>
+<summary>📁 <strong>View Project Structure</strong></summary>
+
+<br>
 ```text
 Redis-Integration-Testing-Framework/
 │
@@ -118,6 +122,7 @@ Redis-Integration-Testing-Framework/
 ├── docker-compose.yml
 └── pom.xml
 ```
+</details>
 
 ### Maven Modules
 
@@ -196,8 +201,6 @@ PostgreSQL Container     Redis Container
 
 ## 🧪 Test Execution
 
-The integration testing framework uses Maven Surefire and TestNG to execute the test suite.
-
 All commands should be executed from the root directory of the project.
 
 ### Run All Tests
@@ -224,17 +227,6 @@ mvn clean test -pl integration-framework -am -Dgroups=Cache-Invalidation
 # Cache Expiration Tests
 mvn clean test -pl integration-framework -am -Dgroups=Cache-Expiration
 ```
-
-### Test Execution Lifecycle
-
-During test execution:
-
-1. TestNG triggers the suite setup.
-2. Testcontainers starts PostgreSQL and Redis containers.
-3. The Spring Boot backend starts and connects to the containerized services.
-4. Integration tests execute REST API requests and validate database and cache behavior.
-5. Extent Reports collects and generates test execution results.
-6. TestNG triggers the suite teardown, closing the application context and stopping the containers.
 
 ---
 
