@@ -11,7 +11,7 @@ on:
           - All Tests
           - Cache-Miss
           - Cache-Hit
-          - Cache-Invalidation
+          - Cache-Invalidation 
           - Cache-Expiration
 
 jobs:
