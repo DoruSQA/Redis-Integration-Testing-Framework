@@ -263,7 +263,7 @@ Execution logs are generated using Logback and SLF4J and located in the `logs/` 
 
 The main focus of this project was to demonstrate a practical understanding of **Redis integration testing** and the interaction between an application, its database, and its caching layer.
 
-The framework validates cache behavior through REST API requests, Redis key verification, TTL validation, cache hit/miss scenarios, and cache invalidation after data modifications.
+The framework validates cache behavior through REST API requests, **Redis key verification**, **TTL validation**, **cache hit/miss** scenarios, and **cache invalidation** after data modifications.
 
 **Author:** [DoruSQA](https://github.com/DoruSQA) | [LinkedIn](https://www.linkedin.com/in/sava-doru/)
 
